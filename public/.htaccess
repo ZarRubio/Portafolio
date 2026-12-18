@@ -30,6 +30,8 @@ AddType "application/json; charset=utf-8" .json
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
+  # Well-known URIs are machine-read: a missing one must be a real 404, not the SPA shell.
+  RewriteRule ^\.well-known/ - [R=404,L]
   RewriteRule ^ __spa-fallback.html [L]
 </IfModule>
 

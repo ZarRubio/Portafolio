@@ -61,6 +61,10 @@ createServer(async (request, response) => {
   }
 
   let filePath = safePath(pathname);
+  if (filePath && pathname.startsWith('/.well-known/') && !(await isFile(filePath))) {
+    response.writeHead(404).end('Not found');
+    return;
+  }
   if (!filePath) {
     response.writeHead(400).end('Bad request');
     return;
