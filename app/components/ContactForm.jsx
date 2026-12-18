@@ -66,23 +66,28 @@ export function ContactForm({ locale, formId = import.meta.env.VITE_FORMSPREE_FO
       <div className='bezel'>
         <div className='bezel-core form-core'>
           {formId ? (
-            <form onSubmit={handleSubmit} noValidate={false}>
+            <form
+              onSubmit={handleSubmit}
+              noValidate={false}
+              toolname='send_contact_message'
+              tooldescription={copy.toolDescription}
+            >
               <div className='form-grid'>
                 <label>
                   <span>{copy.name}</span>
-                  <input name='name' autoComplete='name' required minLength='2' placeholder={copy.namePlaceholder} />
+                  <input name='name' toolparamdescription='Sender full name' autoComplete='name' required minLength='2' placeholder={copy.namePlaceholder} />
                 </label>
                 <label>
                   <span>{copy.email}</span>
-                  <input name='email' type='email' autoComplete='email' required placeholder={copy.emailPlaceholder} />
+                  <input name='email' toolparamdescription='Sender email address, used to reply' type='email' autoComplete='email' required placeholder={copy.emailPlaceholder} />
                 </label>
                 <label className='form-span'>
                   <span>{copy.subject}</span>
-                  <input name='subject' required minLength='3' placeholder={copy.subjectPlaceholder} />
+                  <input name='subject' toolparamdescription='Short subject: role, project or collaboration' required minLength='3' placeholder={copy.subjectPlaceholder} />
                 </label>
                 <label className='form-span'>
                   <span>{copy.message}</span>
-                  <textarea name='message' required minLength='20' rows='6' placeholder={copy.messagePlaceholder} />
+                  <textarea name='message' toolparamdescription='Message with context, goal and timeline (at least 20 characters)' required minLength='20' rows='6' placeholder={copy.messagePlaceholder} />
                 </label>
                 <label className='honeypot' aria-hidden='true'>
                   Website

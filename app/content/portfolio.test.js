@@ -28,11 +28,13 @@ describe('bilingual portfolio content', () => {
     }
   });
 
-  it('generates the eighteen static routes without duplicates', () => {
+  it('generates the twenty static routes without duplicates', () => {
     const routes = getPrerenderPaths();
-    expect(routes).toHaveLength(18);
+    expect(routes).toHaveLength(20);
     expect(new Set(routes).size).toBe(routes.length);
     expect(routes).toContain('/');
+    expect(routes).toContain('/legal');
+    expect(routes).toContain('/en/legal');
     expect(routes).toContain('/en');
   });
 

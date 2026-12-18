@@ -168,11 +168,36 @@ export const dictionary = {
       configurationMissing: 'Escríbeme directamente por correo o LinkedIn; respondo en 24–48 horas.',
       direct: 'Contacto directo',
       privacy: 'Usaré estos datos únicamente para responder tu mensaje.',
+      toolDescription: 'Enviar un mensaje a Adrián Rubio (vacante, proyecto o colaboración). Requiere nombre, email, asunto y mensaje.',
     },
     footer: {
       statement: 'IA aplicada, full stack y automatización sin más complejidad de la necesaria.',
       rights: 'Todos los derechos reservados.',
       built: 'Construido con React, pre-render y atención al detalle.',
+      pages: 'Páginas del sitio',
+      about: 'Sobre mí',
+      contact: 'Contacto',
+      legal: 'Privacidad y términos',
+    },
+    legal: {
+      eyebrow: 'Legal',
+      title: 'Privacidad y términos de uso',
+      intro: 'Este es el portafolio personal de Adrián Gustavo Rubio Calixto, desarrollador de software en Lima, Perú. Aquí explico qué datos se tratan y en qué condiciones puedes usar el contenido.',
+      updated: 'Última actualización: 18 de diciembre de 2026',
+      sections: [
+        ['Responsable', ['Adrián Gustavo Rubio Calixto, Lima, Perú. Contacto: arubiocalixto@gmail.com.']],
+        ['Datos que se recogen', [
+          'Solo los que envías en el formulario de contacto: nombre, email, asunto y mensaje. El formulario se procesa mediante Formspree, un servicio externo que me reenvía el mensaje por correo.',
+          'El sitio no usa cookies de seguimiento ni herramientas de analítica. El navegador guarda en almacenamiento local tu preferencia de tema (claro u oscuro), que no sale de tu dispositivo.',
+        ]],
+        ['Para qué se usan', ['Únicamente para responder tu mensaje. No se venden ni se ceden a terceros con fines comerciales.']],
+        ['Tus derechos', ['Puedes pedir acceso, rectificación o eliminación de tus datos escribiendo a arubiocalixto@gmail.com, conforme a la Ley N.º 29733 de Protección de Datos Personales del Perú.']],
+        ['Uso del contenido', [
+          'Los textos, imágenes y diagramas del sitio describen trabajo real con fines informativos. Las capturas de los casos usan datos ficticios y el código de los proyectos privados no se publica.',
+          'Puedes citar o enlazar el contenido mencionando la fuente. Las marcas y logotipos de terceros pertenecen a sus respectivos dueños.',
+        ]],
+        ['Agentes y herramientas automatizadas', ['Puedes indexar el sitio para búsqueda y usarlo como contexto para responder preguntas, citando la fuente. No autorizo su uso para entrenar modelos de IA.']],
+      ],
     },
     project: {
       back: 'Volver a los casos',
@@ -326,11 +351,36 @@ export const dictionary = {
       configurationMissing: 'Write to me directly by email or LinkedIn; I usually reply within 24–48 hours.',
       direct: 'Direct contact',
       privacy: 'I will only use this information to reply to your message.',
+      toolDescription: 'Send a message to Adrián Rubio (job opening, project, or collaboration). Requires name, email, subject, and message.',
     },
     footer: {
       statement: 'Applied AI, full stack, and automation without unnecessary complexity.',
       rights: 'All rights reserved.',
       built: 'Built with React, pre-rendering, and attention to detail.',
+      pages: 'Site pages',
+      about: 'About',
+      contact: 'Contact',
+      legal: 'Privacy & terms',
+    },
+    legal: {
+      eyebrow: 'Legal',
+      title: 'Privacy and terms of use',
+      intro: 'This is the personal portfolio of Adrián Gustavo Rubio Calixto, a software developer based in Lima, Peru. This page explains what data is processed and how you may use the content.',
+      updated: 'Last updated: December 18, 2026',
+      sections: [
+        ['Data controller', ['Adrián Gustavo Rubio Calixto, Lima, Peru. Contact: arubiocalixto@gmail.com.']],
+        ['Data collected', [
+          'Only what you send through the contact form: name, email, subject, and message. The form is processed by Formspree, an external service that forwards the message to my inbox.',
+          'The site uses no tracking cookies or analytics tools. Your browser stores your theme preference (light or dark) in local storage, and it never leaves your device.',
+        ]],
+        ['How it is used', ['Only to reply to your message. It is never sold or shared with third parties for commercial purposes.']],
+        ['Your rights', ['You can request access to, correction of, or deletion of your data by writing to arubiocalixto@gmail.com, under Peru’s Personal Data Protection Law (Ley N.º 29733).']],
+        ['Use of the content', [
+          'The text, images, and diagrams describe real work for informational purposes. Case study screenshots use fictitious data, and code from private projects is not published.',
+          'You may quote or link to the content with attribution. Third-party trademarks and logos belong to their respective owners.',
+        ]],
+        ['Agents and automated tools', ['You may index the site for search and use it as context to answer questions, with attribution. I do not allow its use to train AI models.']],
+      ],
     },
     project: {
       back: 'Back to case studies',
@@ -1046,6 +1096,15 @@ export function getProjectPath(project, locale = DEFAULT_LOCALE) {
   return locale === 'en' ? `/en/projects/${project.slugs.en}` : `/proyectos/${project.slugs.es}`;
 }
 
+export function getLegalPath(locale = DEFAULT_LOCALE) {
+  return locale === 'en' ? '/en/legal' : '/legal';
+}
+
+// Markdown twin of each prerendered page (served for Accept: text/markdown).
+export function getMarkdownPath(pathname) {
+  return pathname === '/' ? '/index.md' : `${pathname.replace(/\/$/, '')}/index.md`;
+}
+
 export function getProjectBySlug(locale, slug) {
   const safeLocale = LOCALES.includes(locale) ? locale : DEFAULT_LOCALE;
   return projectCases.find((project) => project.slugs[safeLocale] === slug) || null;
@@ -1053,6 +1112,7 @@ export function getProjectBySlug(locale, slug) {
 
 export function getAlternatePath(pathname, targetLocale) {
   const sourceLocale = pathname.startsWith('/en') ? 'en' : 'es';
+  if (pathname.replace(/\/$/, '') === getLegalPath(sourceLocale)) return getLegalPath(targetLocale);
   const prefix = sourceLocale === 'en' ? '/en/projects/' : '/proyectos/';
 
   if (pathname.startsWith(prefix)) {
@@ -1068,6 +1128,8 @@ export function getPrerenderPaths() {
   return [
     '/',
     '/en',
+    getLegalPath('es'),
+    getLegalPath('en'),
     ...projectCases.flatMap((project) => [getProjectPath(project, 'es'), getProjectPath(project, 'en')]),
   ];
 }

@@ -1,6 +1,7 @@
 import './styles/app.css';
 import './styles/home.css';
 
+import { useEffect } from 'react';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from 'react-router';
 import { HashScroll } from '@/components/HashScroll';
 import { asset } from '@/content/portfolio';
@@ -38,6 +39,11 @@ export function Layout({ children }) {
 }
 
 export default function Root() {
+  useEffect(() => {
+    if (!('modelContext' in navigator)) return;
+    import('@/lib/webmcp').then((module) => module.registerWebMcpTools());
+  }, []);
+
   return (
     <>
       <HashScroll />

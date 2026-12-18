@@ -1,6 +1,6 @@
 import { GithubLogo, LinkedinLogo, PaperPlaneTilt } from '@phosphor-icons/react';
 import { Link } from 'react-router';
-import { getDictionary, getHomePath, profile } from '@/content/portfolio';
+import { getDictionary, getHomePath, getLegalPath, profile } from '@/content/portfolio';
 
 export function Footer({ locale }) {
   const copy = getDictionary(locale);
@@ -14,6 +14,13 @@ export function Footer({ locale }) {
           <Link to={homePath} className='footer-name'>{profile.shortName}</Link>
           <p className='footer-statement'>{copy.footer.statement}</p>
         </div>
+        <nav className='footer-pages' aria-label={copy.footer.pages}>
+          <Link to={`${homePath}#about`}>{copy.footer.about}</Link>
+          <Link to={`${homePath}#contact`}>{copy.footer.contact}</Link>
+          <Link to={getLegalPath(locale)}>{copy.footer.legal}</Link>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a href={profile.phoneHref}>{profile.phone}</a>
+        </nav>
         <div className='footer-links' aria-label={locale === 'es' ? 'Enlaces sociales' : 'Social links'}>
           <a href={profile.social.github} target='_blank' rel='noreferrer' aria-label='GitHub'>
             <GithubLogo size={19} weight='light' />
